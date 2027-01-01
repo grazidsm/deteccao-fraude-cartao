@@ -75,13 +75,19 @@ No teste, a precisão ficou em 73,5%, abaixo da meta. Passar de 0,5 para 0,206 e
 
 Como V1 a V28 são componentes de PCA, não dá para traduzir esses pesos em comportamento do cliente.
 
-## O que mudou em relação ao roteiro
+## O que mudou em relação ao que a Expert fez
 
-- Duplicatas removidas antes da divisão (1.081 linhas).
-- Limiar definido por uma regra de precisão mínima na validação cruzada, em vez de fixado em 0,3.
-- `GridSearchCV` com recall e AP lado a lado, e escolha final pelo AP. A opção de maior recall (0,844) tinha precisão menor (0,753) e o pior AP da busca.
-- Comparação de undersampling, oversampling e peso na classe, com a reamostragem só no treino de cada dobra.
-- Teste com divisão temporal e intervalo de 95% para o recall.
+| Na abordagem da Expert | Neste projeto |
+|---|---|
+| Limiar fixo em 0,3 | Limiar de 0,206, definido por uma regra de precisão mínima na validação cruzada |
+| `GridSearchCV` escolhendo pelo recall | Recall e AP lado a lado, com escolha final pelo AP. A opção de maior recall (0,844) tinha precisão menor (0,753) e o pior AP da busca |
+
+Acréscimos ao roteiro do desafio:
+
+- Remoção de 1.081 duplicatas antes da divisão.
+- Comparação de undersampling, oversampling e peso na classe, sugerida no desafio como evolução, com a reamostragem só no treino de cada dobra.
+- Teste com divisão temporal: treino no passado, avaliação no futuro.
+- Intervalo de 95% para o recall.
 
 ## Limitações
 
